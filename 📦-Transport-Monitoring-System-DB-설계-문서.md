@@ -2,6 +2,7 @@
 
 ## 👤 users
 
+- 사용자 계정 정보를 저장하는 테이블
 
 컬럼명 | 데이터 타입 | 제약 조건 및 키 | 설명
 -- | -- | -- | --
@@ -19,6 +20,8 @@ updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 수정일시
 
 ## 🏭 equipment
 
+- 관리하는 장비의 기본 정보를 저장하는 테이블
+
 컬럼명 | 데이터 타입 | 제약 조건 및 키 | 설명
 -- | -- | -- | --
 equipment_id | VARCHAR(50) | PRIMARY KEY | 장비의 고유 식별자
@@ -31,6 +34,9 @@ updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 수정일시
 
 ## 📜 logs
 
+- 사용자의 행동 로그를 기록하는 테이블
+
+컬럼명 | 데이터 타입 | 제약 조건 및 키 | 설명
 -- | -- | -- | --
 id | SERIAL | PRIMARY KEY | 로그 고유 번호 (자동 증가)
 userid | VARCHAR(50) | FOREIGN KEY (-> users) | 행위를 수행한 사용자 ID
@@ -38,6 +44,46 @@ action | TEXT |   | 수행한 행동 내용
 ip_address | VARCHAR(45) |   | 접속 IP 주소
 created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 생성일시
 
+## 🚨 alert
+
+- 장비에서 발생한 알림을 저장하는 테이블
+
+컬럼명 | 데이터 타입 | 제약 조건 및 키 | 설명
+-- | -- | -- | --
+id | SERIAL | PRIMARY KEY | 알림 고유 번호 (자동 증가)
+equipment_id | VARCHAR(50) | FOREIGN KEY (-> equipment) | 알림이 발생한 장비 ID
+message | TEXT |   | 알림 메시지 내용
+level | VARCHAR(20) |   | 알림 수준 (예: 'info', 'warning')
+created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 생성일시
+
+## 📈 equipment_data_log
+
+- 장비로부터 수집된 시계열 데이터를 기록하는 테이블
+
+컬럼명 | 데이터 타입 | 제약 조건 및 키 | 설명
+-- | -- | -- | --
+id | SERIAL | PRIMARY KEY | 데이터 로그 고유 번호 (자동 증가)
+equipment_id | VARCHAR(50) | FOREIGN KEY (-> equipment) | 데이터를 보낸 장비 ID
+gps_lat | FLOAT |   | 측정 시점의 GPS 위도
+gps_long | FLOAT |   | 측정 시점의 GPS 경도
+temperature | FLOAT |   | 온도
+humidity | INT |   | 습도
+pressure | FLOAT |   | 압력
+timestamp | BIGINT |   | 데이터 측정 시점 (타임스탬프)
+created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 생성일시
+
+## 📦 dashboard_grid
+
+- 대시보드 화면의 그리드 레이아웃과 표시 정보를 저장하는 테이블
+
+컬럼명 | 데이터 타입 | 제약 조건 및 키 | 설명
+-- | -- | -- | --
+id | SERIAL | PRIMARY KEY | 그리드 항목 고유 번호 (자동 증가)
+grid_index | INT | UNIQUE | 대시보드 내 그리드의 위치 인덱스
+equipment_id | VARCHAR(50) |   | 표시할 장비 ID
+view_type | VARCHAR(20) |   | 뷰 타입 (예: 'map', 'chart')
+title | VARCHAR(100) |   | 그리드 항목의 제목
+created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 생성일시
 
 ## 📘ERD
 
