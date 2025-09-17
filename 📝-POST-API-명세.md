@@ -4,6 +4,8 @@
 - **Method**: `POST`
 - **Content-Type**: `application/json`
 
+- 장비등록을 한 다음에 API 사용 가능
+
 ### 📥 요청 바디 예시
 
 ```json
