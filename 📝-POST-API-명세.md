@@ -34,3 +34,20 @@
     "error": "데이터 저장 실패"
 }
 ```
+
+## 🔁 등록 Flow 요약
+
+```mermaid
+sequenceDiagram
+    participant 장비
+    participant 프론트 JS
+    participant 백엔드
+    participant DB
+
+    장비->>프론트 JS: 등록 정보 입력
+    프론트 JS->>백엔드: POST 요청 전송
+    백엔드->>DB: 정보 저장
+    DB-->>백엔드: 저장 완료
+    백엔드-->>프론트 JS: 성공 응답
+    프론트 JS->>사용자: 완료 메시지 표시
+```
